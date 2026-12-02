@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT SAS I IPAS Kelas VI - SD Negeri 1 Sidodadi</title>
+    <style>
+        :root {
+            --navy: #0f294a;
+            --navy-dark: #091b33;
+            --blue-accent: #1d4ed8;
+            --bg-light: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --green: #16a34a;
+            --yellow: #eab308;
+            --red: #dc2626;
+            --gray: #64748b;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #1e293b;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Watermark Background Logo pada Setiap Halaman */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('LOGO MAGIC.jpg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: 380px auto;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header Biru Tua */
+        header {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+            color: #ffffff;
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 50%;
+            padding: 3px;
+        }
+
+        .header-brand h1 {
+            font-size: 1.25rem;
+            letter-spacing: 0.4px;
+        }
+
+        .header-brand p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 24px auto;
+            padding: 0 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Halaman 1: Login / Identitas Siswa */
+        #login-page {
+            max-width: 520px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(15, 41, 74, 0.12);
+            border-top: 6px solid var(--navy);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .login-logo img {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+        }
+
+        .login-title {
+            text-align: center;
+            color: var(--navy);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .login-sub {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .motivation-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--blue-accent);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-style: italic;
+            color: #1e3a8a;
+            font-size: 0.93rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--navy);
+            font-size: 0.92rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.98rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--blue-accent);
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: #fff;
+            width: 100%;
+            padding: 13px;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-accent);
+        }
+
+        /* Halaman 2: Ruang Ujian (CBT) */
+        #exam-page {
+            display: none;
+        }
+
+        /* Kartu Info Mata Pelajaran & Timer Kanan Atas */
+        .info-bar {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid var(--navy);
+        }
+
+        .subject-info h2 {
+            color: var(--navy);
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .student-meta {
+            font-size: 0.88rem;
+            color: #475569;
+        }
+
+        .timer-card {
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-align: right;
+        }
+
+        .timer-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #991b1b;
+            letter-spacing: 0.5px;
+        }
+
+        #timer-display {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--red);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Tata Letak 2 Kolom */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Kolom Kiri: Soal */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+
+        .q-badge {
+            background: var(--navy);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .q-type-tag {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--blue-accent);
+            background: #dbeafe;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        .q-text {
+            font-size: 1.03rem;
+            line-height: 1.65;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .q-image-box {
+            margin: 14px 0 20px 0;
+            text-align: center;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .q-image-box img {
+            max-width: 100%;
+            max-height: 270px;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+
+        .q-image-caption {
+            font-size: 0.82rem;
+            color: var(--gray);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 24px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.18s;
+            background: #fff;
+        }
+
+        .option-item:hover {
+            border-color: var(--blue-accent);
+            background: #f8fafc;
+        }
+
+        .option-item.selected {
+            border-color: var(--blue-accent);
+            background: #eff6ff;
+            font-weight: 600;
+        }
+
+        .option-item input {
+            margin-top: 4px;
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+
+        .q-nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 18px;
+            border-top: 1.5px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .btn-prev {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-prev:hover:not(:disabled) {
+            background: #cbd5e1;
+        }
+
+        .btn-prev:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-doubt {
+            background: #fef08a;
+            color: #854d0e;
+            border: 1px solid #eab308;
+        }
+
+        .btn-doubt.active {
+            background: var(--yellow);
+            color: #fff;
+        }
+
+        .btn-next {
+            background: var(--blue-accent);
+            color: #fff;
+        }
+
+        .btn-next:hover {
+            background: #1e40af;
+        }
+
+        .btn-finish {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .btn-finish:hover {
+            background: #15803d;
+        }
+
+        /* Kolom Kanan: Navigasi Soal */
+        .nav-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-card h3 {
+            font-size: 1rem;
+            color: var(--navy);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+
+        .status-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .stat-box {
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .stat-answered { background: #dcfce7; color: #166534; }
+        .stat-unanswered { background: #f1f5f9; color: #475569; }
+        .stat-doubt { background: #fef9c3; color: #854d0e; }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .num-btn {
+            aspect-ratio: 1;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #334155;
+        }
+
+        .num-btn:hover {
+            border-color: var(--navy);
+        }
+
+        .num-btn.current {
+            outline: 2.5px solid var(--blue-accent);
+            outline-offset: 1px;
+        }
+
+        .num-btn.answered {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+        }
+
+        .num-btn.doubt {
+            background: var(--yellow);
+            color: #fff;
+            border-color: var(--yellow);
+        }
+
+        /* Halaman 3: Rekap Nilai & Pembahasan */
+        #result-page {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .score-banner {
+            background: linear-gradient(135deg, var(--navy), var(--blue-accent));
+            color: #fff;
+            border-radius: 14px;
+            padding: 28px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .score-circle {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--navy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 14px auto;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .score-circle .val {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle .lbl {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .review-item {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+
+        .review-item.correct { border-left: 5px solid var(--green); }
+        .review-item.wrong { border-left: 5px solid var(--red); }
+
+        .review-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .review-status.ok { background: #dcfce7; color: #166534; }
+        .review-status.no { background: #fee2e2; color: #991b1b; }
+
+        .explanation-box {
+            margin-top: 10px;
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #334155;
+            border-left: 3px solid var(--blue-accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER BIRU TUA -->
+    <header>
+        <div class="header-brand">
+            <img src="LOGO MAGIC.jpg" alt="Logo Sekolah" onerror="this.style.display='none'">
+            <div>
+                <h1>SAS I IPAS KELAS VI (ENAM)</h1>
+                <p>SD Negeri 1 Sidodadi • Tahun Ajaran 2026/2027</p>
+            </div>
+        </div>
+        <div id="header-status" style="font-size: 0.9rem; font-weight: 600;">
+            Sistem Ujian Berbasis Komputer (CBT)
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- HALAMAN 1: LOGIN SISWA -->
+        <section id="login-page">
+            <div class="login-logo">
+                <img src="LOGO MAGIC.jpg" alt="Logo SD Negeri 1 Sidodadi" onerror="this.style.display='none'">
+            </div>
+            <div class="login-title">Data Peserta Ujian</div>
+            <div class="login-sub">Sumatif Akhir Semester I — Mata Pelajaran IPAS</div>
+
+            <div class="motivation-box">
+                "Kejujuran adalah kunci dari keberhasilan. Kerjakan dengan percaya diri dan teliti!"
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-name">Nama Lengkap Siswa</label>
+                    <input type="text" id="student-name" placeholder="Contoh: Ahmad Dani Pratama" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-class">Kelas</label>
+                    <select id="student-class" required>
+                        <option value="">-- Pilih Kelas --</option>
+                        <option value="VI A">VI A</option>
+                        <option value="VI B">VI B</option>
+                        <option value="VI (Enam)">VI (Enam)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student-absen">Nomor Absen</label>
+                    <input type="number" id="student-absen" min="1" max="50" placeholder="Contoh: 12" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Mulai Mengerjakan Ujian</button>
+            </form>
+        </section>
+
+        <!-- HALAMAN 2: UJIAN CBT (2 KOLOM) -->
+        <section id="exam-page">
+            <!-- Kartu Info & Timer Kanan Atas -->
+            <div class="info-bar">
+                <div class="subject-info">
+                    <h2>Mata Pelajaran: Ilmu Pengetahuan Alam dan Sosial (IPAS)</h2>
+                    <div class="student-meta" id="display-student-info">Peserta: - | Kelas: - | No. Absen: -</div>
+                </div>
+                <div class="timer-card">
+                    <div class="timer-label">Sisa Waktu</div>
+                    <div id="timer-display">60:00</div>
+                </div>
+            </div>
+
+            <div class="exam-grid">
+                <!-- Kolom Kiri: Area Soal -->
+                <div class="question-card">
+                    <div>
+                        <div class="q-header">
+                            <span class="q-badge" id="q-number-badge">Soal No. 1</span>
+                            <span class="q-type-tag" id="q-type-badge">Pilihan Ganda</span>
+                        </div>
+                        <div class="q-text" id="q-text-container"></div>
+                        <div class="q-image-box" id="q-image-container" style="display:none;"></div>
+                        <div class="options-list" id="q-options-container"></div>
+                    </div>
+
+                    <div class="q-nav-buttons">
+                        <button type="button" class="btn btn-prev" id="btn-prev" onclick="prevQuestion()">← Sebelumnya</button>
+                        <button type="button" class="btn btn-doubt" id="btn-doubt" onclick="toggleDoubt()">Ragu-ragu</button>
+                        <button type="button" class="btn btn-next" id="btn-next" onclick="nextQuestion()">Selanjutnya →</button>
+                        <button type="button" class="btn btn-finish" id="btn-finish" style="display:none;" onclick="confirmFinish()">Selesai Ujian ✓</button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kotak Navigasi Nomor 1-40 -->
+                <div class="nav-card">
+                    <h3>Navigasi Nomor Soal</h3>
+                    <div class="status-summary">
+                        <div class="stat-box stat-answered"><span id="count-answered">0</span>Terjawab</div>
+                        <div class="stat-box stat-unanswered"><span id="count-unanswered">40</span>Belum</div>
+                        <div class="stat-box stat-doubt"><span id="count-doubt">0</span>Ragu-ragu</div>
+                    </div>
+                    <div class="number-grid" id="number-grid"></div>
+                    <button type="button" class="btn btn-finish" style="width:100%;" onclick="confirmFinish()">Kumpulkan Jawaban</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: HASIL & PEMBAHASAN -->
+        <section id="result-page">
+            <div class="score-banner">
+                <h2>Hasil Ujian SAS I IPAS Kelas VI</h2>
+                <p id="result-student-identity" style="margin-top:6px; opacity:0.95;"></p>
+                <div class="score-circle">
+                    <span class="val" id="final-score-val">0</span>
+                    <span class="lbl">NILAI AKHIR</span>
+                </div>
+                <p id="score-detail-text"></p>
+            </div>
+
+            <h3 style="color: var(--navy); margin-bottom: 16px;">Rekap Jawaban & Pembahasan Singkat</h3>
+            <div id="review-container"></div>
+            <button type="button" class="btn btn-primary" style="margin-top:20px;" onclick="location.reload()">Ulangi Ujian</button>
+        </section>
+
+    </div>
+
+    <script>
+        // Letakkan file gambar soal di folder yang sama (atau ganti dengan string Base64 gambar Anda)
+        const GAMBAR_SOAL = {
+            no2: "gambar_no2_menu.jpg",
+            no3: "gambar_no3_pencernaan.jpg",
+            no8: "gambar_no8_alveolus.jpg",
+            no15: "gambar_no15_diponegoro.jpg",
+            no20: "gambar_no20_sisingamangaraja.jpg",
+            no24: "gambar_no24_pernapasan.jpg",
+            no32: "gambar_no32_faring_laring.jpg"
+        };
+
+        // Bank 40 Soal SAS I IPAS Kelas VI Lengkap (PG No. 1-25 & PGK No. 26-40)
+        const questions = [
+            {
+                no: 1, type: "PG",
+                text: "Saat makan nasi, makanan dikunyah oleh gigi dan bercampur dengan air liur. Setelah ditelan, makanan melewati kerongkongan menuju lambung. Organ yang berfungsi mengunyah makanan adalah ....",
+                options: ["A. lambung", "B. gigi", "C. usus halus", "D. kerongkongan"],
+                answer: [1],
+                explanation: "Gigi berfungsi mengunyah makanan secara mekanis di dalam mulut agar menjadi bagian yang lebih halus."
+            },
+            {
+                no: 2, type: "PG",
+                text: "Perhatikan gambar menu makanan di bawah ini! Rina membawa bekal berupa nasi, ikan, sayuran, buah, dan air putih. Menu makanan Rina yang digunakan sebagai zat pembangun dan memperbaiki sel tubuh yang rusak adalah ....",
+                image: GAMBAR_SOAL.no2, caption: "Menu makanan Rina",
+                options: ["A. nasi", "B. buah", "C. air putih", "D. ikan"],
+                answer: [3],
+                explanation: "Ikan kaya akan protein yang berfungsi sebagai zat pembangun dan memperbaiki sel-sel tubuh yang rusak."
+            },
+            {
+                no: 3, type: "PG",
+                text: "Perhatikan gambar organ pencernaan di bawah ini! Fungsi organ yang ditunjuk dengan huruf A adalah ....",
+                image: GAMBAR_SOAL.no3, caption: "Organ pencernaan manusia (Huruf A menunjuk usus halus)",
+                options: ["A. menyerap sari-sari makanan", "B. pembusukan sisa makanan dan menyerap air", "C. menetralkan makanan dengan asam lambung", "D. mendorong makanan dari mulut ke lambung"],
+                answer: [0],
+                explanation: "Huruf A menunjuk usus halus yang berfungsi menyerap sari-sari makanan untuk diedarkan ke seluruh tubuh."
+            },
+            {
+                no: 4, type: "PG",
+                text: "Beni rajin makan sayur dan buah, minum air putih, berolahraga, serta menjaga kebersihan tangan sebelum makan. Kebiasaan yang dapat membantu mencegah gangguan pencernaan adalah ....",
+                options: ["A. jarang minum air putih", "B. makan terburu-buru setiap hari", "C. mencuci tangan sebelum makan", "D. terus-menerus makan makanan manis"],
+                answer: [2],
+                explanation: "Mencuci tangan sebelum makan mencegah kuman dan bakteri masuk bersama makanan ke saluran pencernaan."
+            },
+            {
+                no: 5, type: "PG",
+                text: "Budi sering bolak-balik ke kamar mandi dalam sehari. Feses yang dikeluarkan berwujud cair dan perutnya kram setelah makan jajanan yang dihinggapi lalat. Cara mencegah gangguan pencernaan tersebut adalah ....",
+                options: ["A. Sembelit dapat dicegah dengan konsumsi daging merah", "B. Diare dapat dicegah dengan menjaga kebersihan makanan serta mencuci tangan", "C. Maag dapat dicegah dengan makan makanan pedas dan asam", "D. Usus buntu dapat dicegah dengan olahraga lari setiap malam"],
+                answer: [1],
+                explanation: "Gejala feses cair adalah diare yang disebabkan makanan terkontaminasi kuman, sehingga pencegahannya dengan menjaga kebersihan makanan dan mencuci tangan."
+            },
+            {
+                no: 6, type: "PG",
+                text: "Setiap pagi, Rani berjalan kaki menuju sekolah sambil menghirup udara melalui hidung dan mengembuskan udara melalui mulut. Pengertian dari bernapas adalah ....",
+                options: ["A. memperoleh karbon dioksida dan mengeluarkan oksigen", "B. memperoleh oksigen dan mengeluarkan nitrogen", "C. memperoleh nitrogen dan mengeluarkan karbon dioksida", "D. memperoleh oksigen dan mengeluarkan karbon dioksida"],
+                answer: [3],
+                explanation: "Bernapas adalah proses menghirup oksigen (O2) dari udara dan mengeluarkan karbon dioksida (CO2) serta uap air."
+            },
+            {
+                no: 7, type: "PG",
+                text: "Udara yang dihirup Beni melewati saluran pernapasan hingga mencapai kantung-kantung udara kecil di paru-paru tempat oksigen masuk ke darah dan karbon dioksida berpindah ke udara. Organ tempat pertukaran gas tersebut adalah ....",
+                options: ["A. trakea", "B. bronkus", "C. alveolus", "D. bronkiolus"],
+                answer: [2],
+                explanation: "Pertukaran oksigen dan karbon dioksida secara difusi terjadi di alveolus."
+            },
+            {
+                no: 8, type: "PG",
+                text: "Perhatikan gambar organ pernapasan di bawah ini! Organ pernapasan berbentuk gelembung-gelembung udara kecil yang ditunjuk dengan huruf A adalah ....",
+                image: GAMBAR_SOAL.no8, caption: "Paru-paru dan bagian gelembung udara yang diperbesar (A)",
+                options: ["A. bronkiolus", "B. trakea", "C. bronkus", "D. alveolus"],
+                answer: [3],
+                explanation: "Gelembung udara kecil menyerupai buah anggur di ujung bronkiolus adalah alveolus."
+            },
+            {
+                no: 9, type: "PG",
+                text: "Laporan cuaca di kota Rian menunjukkan tingkat polusi udara sangat tinggi akibat asap kendaraan dan kebakaran hutan. Tindakan pencegahan untuk melindungi organ pernapasan adalah ....",
+                options: ["A. Membuka semua jendela rumah di pagi hari agar udara bersih masuk", "B. Memakai masker yang tipis untuk aktivitas di luar ruangan sudah cukup menahan asap", "C. Mengurangi aktivitas di luar ruangan dan selalu memakai masker yang tepat", "D. Melakukan olahraga lari di luar rumah bersama teman agar badan lebih kuat"],
+                answer: [2],
+                explanation: "Mengurangi aktivitas di luar ruangan dan menggunakan masker yang tepat meminimalkan partikel asap terhirup ke paru-paru."
+            },
+            {
+                no: 10, type: "PG",
+                text: "Saat menarik napas, udara masuk melalui hidung dan melewati saluran hingga ke paru-paru. Urutan jalur udara yang paling tepat adalah ....",
+                options: ["A. hidung - trakea - faring dan laring - paru-paru - bronkiolus - trakea", "B. hidung - faring dan laring - trakea - bronkus - bronkiolus - alveolus", "C. mulut - lambung - bronkus - alveolus - bronkiolus", "D. hidung - kerongkongan - lambung - paru-paru"],
+                answer: [1],
+                explanation: "Urutan jalannya udara pernapasan: hidung → faring & laring → trakea → bronkus → bronkiolus → alveolus."
+            },
+            {
+                no: 11, type: "PG",
+                text: "Kebijakan Politik Etis atau Trias Van Deventer salah satunya melakukan pembangunan sekolah-sekolah khusus untuk rakyat pribumi. Kebijakan tersebut disebut ....",
+                options: ["A. Edukasi", "B. Emigrasi", "C. Transmigrasi", "D. Irigasi"],
+                answer: [0],
+                explanation: "Trias Van Deventer terdiri dari Irigasi (pengairan), Edukasi (pendidikan), dan Emigrasi (perpindahan penduduk)."
+            },
+            {
+                no: 12, type: "PG",
+                text: "Pada masa penjajahan Belanda dibangun beberapa jalur kereta api di Pulau Jawa. Dampak negatif utama pembuatan jalur kereta api bagi rakyat Indonesia saat itu adalah ....",
+                options: ["A. Rakyat dipaksa melakukan kerja rodi untuk membuka lahan dan memasang rel tanpa upah yang layak", "B. Terjadinya peralihan seluruh lahan perkebunan kopi menjadi permukiman warga", "C. Meningkatnya kesejahteraan petani karena hasil panen dibeli dengan harga tinggi", "D. Berkurangnya pengawasan pemerintah kolonial di daerah pedesaan"],
+                answer: [0],
+                explanation: "Pembangunan infrastruktur kolonial dilakukan dengan sistem kerja paksa (kerja rodi) yang menyengsarakan rakyat."
+            },
+            {
+                no: 13, type: "PG",
+                text: "Di suatu daerah terdapat bangunan bersejarah peninggalan masa perjuangan yang mulai rusak karena kurang dirawat. Tindakan yang paling sesuai untuk menghargai sejarah adalah ....",
+                options: ["A. membiarkannya sampai rusak", "B. menjaga dan merawat peninggalan tersebut", "C. mencoret dindingnya", "D. mengambil bagian bangunan untuk dibawa pulang"],
+                answer: [1],
+                explanation: "Menjaga dan merawat situs atau bangunan bersejarah merupakan wujud nyata menghargai jasa para pahlawan."
+            },
+            {
+                no: 14, type: "PG",
+                text: "Dampak positif yang sangat penting bagi bangsa Indonesia dari pelaksanaan kebijakan pendidikan (edukasi) pada masa Politik Etis adalah ....",
+                options: ["A. Seluruh rakyat Indonesia dapat bersekolah secara gratis tanpa syarat", "B. Pemerintah Belanda mendapat tenaga kerja dengan upah yang rendah", "C. Rakyat Indonesia mendirikan pabrik yang besar secara mandiri", "D. Lahirnya kaum terpelajar dan cendekiawan yang memimpin pergerakan kemerdekaan"],
+                answer: [3],
+                explanation: "Pendidikan melahirkan golongan terpelajar yang kemudian mempelopori kebangkitan nasional dan kemerdekaan."
+            },
+            {
+                no: 15, type: "PG",
+                text: "Perhatikan gambar tokoh pahlawan di bawah ini! Tokoh ini berjuang memimpin Perang Jawa (1825–1830) melawan penjajah Belanda. Nama tokoh yang dimaksud adalah ....",
+                image: GAMBAR_SOAL.no15, caption: "Gambar tokoh pahlawan Perang Jawa",
+                options: ["A. Pangeran Antasari", "B. Tuanku Imam Bonjol", "C. Pangeran Diponegoro", "D. Pattimura"],
+                answer: [2],
+                explanation: "Perang Jawa (1825–1830) dipimpin oleh Pangeran Diponegoro."
+            },
+            {
+                no: 16, type: "PG",
+                text: "Pada organ lambung terdapat getah lambung yang berfungsi untuk membunuh kuman penyakit dan menetralkan racun yang masuk bersama makanan. Zat yang dimaksud adalah ....",
+                options: ["A. pepsin", "B. asam klorida (HCl)", "C. amilase", "D. renin"],
+                answer: [1],
+                explanation: "Asam klorida (HCl) pada lambung berfungsi mengasamkan makanan, membunuh kuman, dan menetralkan racun."
+            },
+            {
+                no: 17, type: "PG",
+                text: "Di dalam sistem pernapasan terdapat percabangan batang tenggorokan yang disebut bronkus. Fungsi utama bronkus adalah ....",
+                options: ["A. menyaring, menghangatkan, dan melembapkan udara yang masuk", "B. menyerap sari-sari makanan untuk diedarkan ke seluruh tubuh", "C. mengatur tekanan udara di dalam rongga mulut saat berbicara", "D. mengalirkan udara dari trakea menuju ke paru-paru kiri dan kanan"],
+                answer: [3],
+                explanation: "Bronkus merupakan cabang trakea yang menyalurkan udara ke paru-paru sebelah kiri dan kanan."
+            },
+            {
+                no: 18, type: "PG",
+                text: "Di dalam rongga hidung terdapat rambut-rambut halus dan selaput lendir yang berfungsi untuk ....",
+                options: ["A. menyaring kotoran, menghangatkan, dan melembapkan udara yang masuk", "B. menukar gas oksigen dengan karbon dioksida secara langsung", "C. mendorong udara keluar dari paru-paru menuju tenggorokan", "D. menghasilkan suara ketika udara melewati pita suara"],
+                answer: [0],
+                explanation: "Rambut hidung menyaring debu/kotoran, sedangkan selaput lendir menghangatkan dan melembapkan udara."
+            },
+            {
+                no: 19, type: "PG",
+                text: "Sikap tidak mudah putus asa ketika menghadapi kesulitan maupun kegagalan dalam belajar merupakan nilai kepahlawanan yang dinamakan ....",
+                options: ["A. rela berkorban", "B. rendah diri", "C. tinggi hati", "D. pantang menyerah"],
+                answer: [3],
+                explanation: "Tidak mudah menyerah saat menghadapi rintangan adalah wujud sikap pantang menyerah."
+            },
+            {
+                no: 20, type: "PG",
+                text: "Perhatikan gambar tokoh pahlawan di bawah ini! Beliau adalah Sisingamangaraja XII yang memimpin rakyatnya melawan penjajah Belanda hingga putrinya juga gugur. Daerah perjuangan tokoh tersebut berasal dari ....",
+                image: GAMBAR_SOAL.no20, caption: "Gambar tokoh pahlawan Sisingamangaraja XII",
+                options: ["A. Tapanuli (Sumatra Utara)", "B. Minangkabau", "C. Banjarmasin", "D. Maluku"],
+                answer: [0],
+                explanation: "Sisingamangaraja XII merupakan raja dan pahlawan nasional dari Tanah Batak / Tapanuli, Sumatra Utara."
+            },
+            {
+                no: 21, type: "PG",
+                text: "Organ pencernaan yang berfungsi menyerap air dari sisa makanan dan membentuk feses sebelum dikeluarkan melalui anus adalah ....",
+                options: ["A. usus halus", "B. usus besar", "C. lambung", "D. kerongkongan"],
+                answer: [1],
+                explanation: "Usus besar bertugas menyerap kembali air dari sisa pencernaan dan membusukkannya menjadi feses."
+            },
+            {
+                no: 22, type: "PG",
+                text: "Saluran yang menghubungkan rongga mulut dengan lambung dan mendorong makanan dengan gerakan peristaltik adalah ....",
+                options: ["A. tenggorokan", "B. usus dua belas jari", "C. usus besar", "D. kerongkongan"],
+                answer: [3],
+                explanation: "Kerongkongan (esofagus) menghubungkan mulut dengan lambung melalui gerakan meremas-remas (peristaltik)."
+            },
+            {
+                no: 23, type: "PG",
+                text: "Gas dari udara bebas yang dibutuhkan tubuh dalam proses respirasi untuk membakar sari-sari makanan menjadi energi adalah ....",
+                options: ["A. karbon dioksida", "B. nitrogen", "C. oksigen", "D. uap air"],
+                answer: [2],
+                explanation: "Tubuh membutuhkan oksigen (O2) untuk proses oksidasi/pembakaran zat makanan menghasilkan energi."
+            },
+            {
+                no: 24, type: "PG",
+                text: "Perhatikan gambar sistem pernapasan manusia di bawah ini! Organ pernapasan berbentuk pipa berstruktur cincin tulang rawan yang ditunjukkan oleh nomor 3 adalah ....",
+                image: GAMBAR_SOAL.no24, caption: "Sistem pernapasan manusia (1: Hidung, 2: Laring, 3: Trakea, 4: Diafragma)",
+                options: ["A. rongga hidung", "B. laring (pangkal tenggorokan)", "C. trakea (batang tenggorokan)", "D. diafragma"],
+                answer: [2],
+                explanation: "Nomor 3 menunjuk pipa bercincin tulang rawan yang disebut trakea (batang tenggorokan)."
+            },
+            {
+                no: 25, type: "PG",
+                text: "Berani mengakui kesalahan dan melaksanakan kewajiban dengan baik merupakan nilai kepahlawanan yaitu ....",
+                options: ["A. tanggung jawab", "B. rela berkorban", "C. cinta lingkungan", "D. hemat energi"],
+                answer: [0],
+                explanation: "Melaksanakan tugas dengan baik serta berani menanggung akibat/mengakui kesalahan adalah wujud tanggung jawab."
+            },
+            // BAGIAN II: PILIHAN GANDA KOMPLEKS (Nomor 26 - 40)
+            {
+                no: 26, type: "PGK",
+                text: "Fungsi organ pencernaan yang benar di bawah ini adalah .... (Pilih lebih dari satu jawaban benar)",
+                options: [
+                    "A. Mulut mengunyah makanan dan mencampurnya dengan air liur",
+                    "B. Usus halus menjadi tempat utama penyerapan zat gizi",
+                    "C. Kerongkongan menghasilkan urine",
+                    "D. Lambung berfungsi memompa darah ke seluruh tubuh"
+                ],
+                answer: [0, 1],
+                explanation: "Mulut mencerna makanan secara mekanis/kimiawi dengan air liur (A benar) dan usus halus menyerap zat gizi (B benar)."
+            },
+            {
+                no: 27, type: "PGK",
+                text: "Siti ingin menjaga kesehatan pencernaannya dengan makanan bergizi dan air putih. Pola hidup sehat Siti dan manfaatnya adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Makan sayur dan buah yang mengandung serat dapat melancarkan buang air besar",
+                    "B. Air putih membantu memenuhi kebutuhan cairan tubuh",
+                    "C. Permen menjadi makanan utama yang dapat meningkatkan energi harian",
+                    "D. Makanan bergizi hanya terdiri atas nasi untuk menghasilkan sumber energi"
+                ],
+                answer: [0, 1],
+                explanation: "Serat pada sayur dan buah melancarkan pencernaan/BAB, sedangkan air putih menjaga hidrasi tubuh."
+            },
+            {
+                no: 28, type: "PGK",
+                text: "Budi sering terlambat makan siang karena bermain gim sehingga mengeluh perih di perut atas, mual, dan kembung saat perut kosong. Informasi yang tepat adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Penyakit maag pada Budi terjadi karena asam lambung meningkat akibat perut dibiarkan kosong terlalu lama",
+                    "B. Gangguan perih di perut Budi disebabkan oleh kurangnya serat di dalam usus besar",
+                    "C. Budi mengalami gangguan pencernaan yang disebut maag akibat pola makan yang tidak teratur",
+                    "D. Gejala nyeri perih dan mual saat perut kosong adalah ciri khas dari gangguan paru-paru"
+                ],
+                answer: [0, 2],
+                explanation: "Pola makan tidak teratur memicu kenaikan asam lambung yang mengiritasi dinding lambung (penyakit maag)."
+            },
+            {
+                no: 29, type: "PGK",
+                text: "Proses yang terjadi saat pertukaran gas di dalam alveolus paru-paru adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Asma membuat pernapasan selalu normal tanpa hambatan",
+                    "B. Alveolus berfungsi memompa darah ke seluruh tubuh",
+                    "C. Karbon dioksida dikeluarkan dari dalam darah saat di alveolus",
+                    "D. Oksigen masuk dari alveolus ke dalam pembuluh darah"
+                ],
+                answer: [2, 3],
+                explanation: "Di alveolus terjadi pertukaran gas: oksigen masuk ke kapiler darah dan karbon dioksida dilepaskan ke udara."
+            },
+            {
+                no: 30, type: "PGK",
+                text: "Di dekat rumah Dika ada pembakaran sampah yang asapnya masuk ke rumah. Dua tindakan tepat untuk menjaga kesehatan paru-paru yaitu ....",
+                options: [
+                    "A. Menjauhi sumber pembakaran dan menghindari paparan asap",
+                    "B. Membuka jendela ke arah datangnya asap agar udara berganti",
+                    "C. Membakar lebih banyak sampah agar pembakaran cepat selesai",
+                    "D. Berolahraga secara teratur di lingkungan dengan udara bersih"
+                ],
+                answer: [0, 3],
+                explanation: "Menghindari paparan asap dan berolahraga di lingkungan berudara bersih menjaga kesehatan paru-paru."
+            },
+            {
+                no: 31, type: "PGK",
+                text: "Dodi baru selesai berlari kencang sehingga napasnya terengah-engah, sedangkan Doni duduk tenang membaca buku dengan napas lambat. Pernyataan yang tepat adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Aktivitas fisik yang berat seperti berlari membuat tubuh membutuhkan lebih banyak oksigen sehingga frekuensi napas menjadi lebih cepat",
+                    "B. Posisi duduk santai membuat paru-paru berhenti bekerja sepenuhnya sehingga tidak ada udara yang masuk",
+                    "C. Jenis aktivitas dan kerja otot sangat memengaruhi cepat lambatnya frekuensi pernapasan seseorang",
+                    "D. Orang yang sedang membaca buku pasti memiliki frekuensi napas lebih cepat dibandingkan orang berolahraga"
+                ],
+                answer: [0, 2],
+                explanation: "Aktivitas berat meningkatkan kebutuhan energi dan oksigen otot sehingga frekuensi pernapasan meningkat."
+            },
+            {
+                no: 32, type: "PGK",
+                text: "Perhatikan gambar sistem pernapasan di bawah ini! Faring (A) dan laring (B) merupakan organ penting dalam sistem pernapasan. Pernyataan fungsi organ yang ditunjuk huruf A dan B yang benar adalah .... (Pilih lebih dari satu)",
+                image: GAMBAR_SOAL.no32, caption: "Ilustrasi organ pernapasan manusia dengan penunjuk A (Faring) dan B (Laring)",
+                options: [
+                    "A. Menyaring debu berukuran besar menggunakan rambut hidung",
+                    "B. Menyalurkan udara dari rongga hidung menuju ke saluran napas bawah (trakea)",
+                    "C. Menyerap seluruh oksigen secara langsung di dalam laring",
+                    "D. Mencegah makanan masuk ke saluran pernapasan saat menelan berkat katup epiglotis di laring"
+                ],
+                answer: [1, 3],
+                explanation: "Faring dan laring menyalurkan udara dari hidung ke trakea, serta terdapat katup epiglotis untuk mencegah makanan masuk ke saluran napas."
+            },
+            {
+                no: 33, type: "PGK",
+                text: "Kegiatan yang menunjukkan penghargaan terhadap jasa pahlawan dan sejarah daerah adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Mencari informasi sejarah hanya dari isu yang belum jelas kebenarannya",
+                    "B. Merawat peninggalan sejarah sesuai aturan yang berlaku",
+                    "C. Meneladani sikap berani, jujur, dan peduli dalam kehidupan sehari-hari",
+                    "D. Menyebarkan cerita sejarah tanpa memeriksa kebenarannya"
+                ],
+                answer: [1, 2],
+                explanation: "Merawat peninggalan sejarah dan meneladani sikap baik para pahlawan adalah bentuk penghormatan nyata."
+            },
+            {
+                no: 34, type: "PGK",
+                text: "Ir. H. Djuanda mencetuskan Deklarasi Djuanda (13 Desember 1957), Ki Hadjar Dewantara mewariskan gagasan pendidikan, dan Johannes Leimena berjasa di bidang kesehatan. Pernyataan yang tepat adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Deklarasi Djuanda berhubungan dengan perjuangan kedaulatan wilayah laut Indonesia",
+                    "B. Gagasan pendidikan Ki Hadjar Dewantara hanya ditujukan kepada kelompok bangsawan",
+                    "C. Perjuangan Johannes Leimena dalam bidang kesehatan memberikan manfaat bagi masyarakat",
+                    "D. Deklarasi Djuanda dilaksanakan pada tanggal 10 November 1945"
+                ],
+                answer: [0, 2],
+                explanation: "Deklarasi Djuanda menyatukan wilayah laut Indonesia, dan Johannes Leimena berkontribusi besar di bidang kesehatan masyarakat."
+            },
+            {
+                no: 35, type: "PGK",
+                text: "Tindakan yang mencerminkan nilai kepahlawanan dalam kehidupan sehari-hari adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Menolak bekerja sama dengan teman yang memiliki pendapat berbeda",
+                    "B. Belajar dengan sungguh-sungguh untuk meraih cita-cita",
+                    "C. Berani mengakui kesalahan dan bertanggung jawab atas tindakan sendiri",
+                    "D. Mengutamakan kepentingan pribadi meskipun merugikan orang lain"
+                ],
+                answer: [1, 2],
+                explanation: "Belajar tekun dan bertanggung jawab atas perbuatan sendiri mencerminkan semangat kepahlawanan bagi pelajar."
+            },
+            {
+                no: 36, type: "PGK",
+                text: "Edo sering makan makanan cepat saji, jarang makan sayur/buah, dan kurang minum air putih. Langkah tepat untuk menjaga kesehatan pencernaannya adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Memperbanyak konsumsi sayur-sayuran dan buah-buahan yang kaya serat",
+                    "B. Membiasakan minum air putih yang cukup setiap hari",
+                    "C. Menambah porsi makanan cepat saji agar tubuh cepat kenyang",
+                    "D. Menerapkan pola makan teratur dan mengurangi makanan cepat saji"
+                ],
+                answer: [0, 1, 3],
+                explanation: "Konsumsi serat, cukup air putih, dan pola makan teratur menjaga kesehatan sistem pencernaan."
+            },
+            {
+                no: 37, type: "PGK",
+                text: "Andi bermain bola di dekat jalan raya berdebu/berasap lalu mengalami batuk pilek, sedangkan Budi sering sesak napas di tempat berdebu. Pernyataan yang benar adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Andi mengalami gangguan infeksi saluran pernapasan (ISPA/flu), sedangkan Budi mengalami gejala asma",
+                    "B. Baik Andi maupun Budi mengalami gangguan pada sistem peredaran darah",
+                    "C. Menjaga kesehatan pernapasan dapat dilakukan dengan memakai masker di tempat berdebu dan berolahraga di udara bersih",
+                    "D. Menghirup asap kendaraan bermotor secara rutin dapat melatih kekuatan paru-paru"
+                ],
+                answer: [0, 2],
+                explanation: "Batuk pilek merupakan gejala ISPA, sedangkan sesak napas akibat pemicu debu adalah ciri asma. Pencegahannya dengan memakai masker di area berdebu."
+            },
+            {
+                no: 38, type: "PGK",
+                text: "Warga membakar sampah di dekat sekolah sehingga asap masuk ke ruang kelas. Dua tindakan tepat untuk mengatasi masalah tersebut adalah ....",
+                options: [
+                    "A. Menghentikan pembakaran sampah di sekitar sekolah agar udara tetap bersih dan tidak mengganggu pernapasan",
+                    "B. Mengolah sampah organik menjadi kompos dan mendaur ulang sampah anorganik",
+                    "C. Memindahkan lokasi pembakaran sampah tepat di depan pintu gerbang sekolah",
+                    "D. Membiarkan asap masuk ke ruang kelas agar siswa terbiasa dengan polusi"
+                ],
+                answer: [0, 1],
+                explanation: "Menghentikan pembakaran sampah dan beralih ke pengomposan/daur ulang menghilangkan sumber polusi udara di sekolah."
+            },
+            {
+                no: 39, type: "PGK",
+                text: "Cara yang dapat dilakukan pelajar masa kini untuk meneruskan dan menghargai perjuangan para pahlawan adalah .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Belajar dengan tekun dan berprestasi untuk mengharumkan nama bangsa",
+                    "B. Menjaga persatuan dan kerukunan antar teman meskipun berbeda suku dan agama",
+                    "C. Mengikuti upacara bendera dengan khidmat dan melestarikan budaya bangsa",
+                    "D. Melupakan sejarah perjuangan karena dianggap tidak relevan dengan zaman modern"
+                ],
+                answer: [0, 1, 2],
+                explanation: "Belajar tekun, menjaga persatuan dalam keberagaman, dan melestarikan budaya bangsa adalah cara pelajar mengisi kemerdekaan."
+            },
+            {
+                no: 40, type: "PGK",
+                text: "Kebijakan edukasi dalam Politik Etis Belanda justru menjadi bumerang yang mempercepat runtuhnya kekuasaan penjajah di Indonesia karena .... (Pilih lebih dari satu)",
+                options: [
+                    "A. Kaum muda pribumi memperoleh ilmu pengetahuan modern dan menyadari hak asasi manusia serta arti kemerdekaan",
+                    "B. Lahirnya golongan terpelajar yang mendirikan organisasi pergerakan nasional untuk melawan penjajah",
+                    "C. Pemerintah Belanda menyerahkan seluruh senjata modern kepada pelajar pribumi",
+                    "D. Seluruh pejabat Belanda mengundurkan diri dan pulang ke Eropa setelah sekolah didirikan"
+                ],
+                answer: [0, 1],
+                explanation: "Kaum terpelajar pribumi sadar akan hak kemerdekaan dan mendirikan organisasi pergerakan nasional (seperti Budi Utomo) untuk mengusir penjajah."
+            }
+        ];
+
+        // State Aplikasi
+        let currentIdx = 0;
+        let userAnswers = Array(questions.length).fill(null).map(() => []);
+        let doubtFlags = Array(questions.length).fill(false);
+        let timeRemaining = 60 * 60; // 60 menit dalam detik
+        let timerInterval = null;
+        let studentData = { name: "", className: "", absen: "" };
+
+        // Login Handler
+        document.getElementById("login-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            studentData.name = document.getElementById("student-name").value.trim();
+            studentData.className = document.getElementById("student-class").value;
+            studentData.absen = document.getElementById("student-absen").value;
+
+            document.getElementById("display-student-info").textContent =
+                `Peserta: ${studentData.name} | Kelas: ${studentData.className} | No. Absen: ${studentData.absen}`;
+
+            document.getElementById("login-page").style.display = "none";
+            document.getElementById("exam-page").style.display = "block";
+
+            initNavGrid();
+            renderQuestion(0);
+            startTimer();
+        });
+
+        // Timer 60 Menit
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Waktu ujian telah habis! Jawaban Anda akan dikumpulkan secara otomatis.");
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            document.getElementById("timer-display").textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // Inisialisasi Grid Navigasi 1-40
+        function initNavGrid() {
+            const grid = document.getElementById("number-grid");
+            grid.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "num-btn";
+                btn.id = `nav-btn-${idx}`;
+                btn.textContent = q.no;
+                btn.onclick = () => renderQuestion(idx);
+                grid.appendChild(btn);
+            });
+            updateNavSummary();
+        }
+
+        // Render Soal
+        function renderQuestion(idx) {
+            currentIdx = idx;
+            const q = questions[idx];
+
+            document.getElementById("q-number-badge").textContent = `Soal No. ${q.no} dari ${questions.length}`;
+            document.getElementById("q-type-badge").textContent =
+                q.type === "PG" ? "Pilihan Ganda (Pilih 1)" : "Pilihan Ganda Kompleks (Pilih > 1)";
+            document.getElementById("q-text-container").textContent = q.text;
+
+            // Gambar Soal (jika ada)
+            const imgBox = document.getElementById("q-image-container");
+            if (q.image) {
+                imgBox.style.display = "block";
+                imgBox.innerHTML = `
+                    <img src="${q.image}" alt="Ilustrasi Soal ${q.no}">
+                    <div class="q-image-caption">${q.caption || ""}</div>
+                `;
+            } else {
+                imgBox.style.display = "none";
+                imgBox.innerHTML = "";
+            }
+
+            // Pilihan Jawaban
+            const optContainer = document.getElementById("q-options-container");
+            optContainer.innerHTML = "";
+            const inputType = q.type === "PG" ? "radio" : "checkbox";
+
+            q.options.forEach((optText, optIdx) => {
+                const isChecked = userAnswers[idx].includes(optIdx);
+                const label = document.createElement("label");
+                label.className = "option-item" + (isChecked ? " selected" : "");
+
+                const input = document.createElement("input");
+                input.type = inputType;
+                input.name = `q_${idx}`;
+                input.checked = isChecked;
+                input.onchange = () => handleOptionSelect(idx, optIdx, q.type);
+
+                const span = document.createElement("span");
+                span.textContent = optText;
+
+                label.appendChild(input);
+                label.appendChild(span);
+                optContainer.appendChild(label);
+            });
+
+            // Status Tombol Navigasi Bawah
+            document.getElementById("btn-prev").disabled = (idx === 0);
+            const doubtBtn = document.getElementById("btn-doubt");
+            doubtBtn.classList.toggle("active", doubtFlags[idx]);
+            doubtBtn.textContent = doubtFlags[idx] ? "✓ Ragu-ragu" : "Ragu-ragu";
+
+            if (idx === questions.length - 1) {
+                document.getElementById("btn-next").style.display = "none";
+                document.getElementById("btn-finish").style.display = "inline-flex";
+            } else {
+                document.getElementById("btn-next").style.display = "inline-flex";
+                document.getElementById("btn-finish").style.display = "none";
+            }
+
+            updateNavSummary();
+        }
+
+        function handleOptionSelect(qIdx, optIdx, type) {
+            if (type === "PG") {
+                userAnswers[qIdx] = [optIdx];
+            } else {
+                const pos = userAnswers[qIdx].indexOf(optIdx);
+                if (pos === -1) {
+                    userAnswers[qIdx].push(optIdx);
+                    userAnswers[qIdx].sort((a, b) => a - b);
+                } else {
+                    userAnswers[qIdx].splice(pos, 1);
+                }
+            }
+            renderQuestion(qIdx);
+        }
+
+        function toggleDoubt() {
+            doubtFlags[currentIdx] = !doubtFlags[currentIdx];
+            renderQuestion(currentIdx);
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) renderQuestion(currentIdx - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIdx < questions.length - 1) renderQuestion(currentIdx + 1);
+        }
+
+        function updateNavSummary() {
+            let answered = 0;
+            let doubt = 0;
+
+            questions.forEach((_, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                btn.classList.remove("current", "answered", "doubt");
+
+                if (idx === currentIdx) btn.classList.add("current");
+
+                if (doubtFlags[idx]) {
+                    btn.classList.add("doubt");
+                    doubt++;
+                } else if (userAnswers[idx].length > 0) {
+                    btn.classList.add("answered");
+                    answered++;
+                }
+            });
+
+            const unanswered = questions.length - answered - doubt;
+            document.getElementById("count-answered").textContent = answered;
+            document.getElementById("count-doubt").textContent = doubt;
+            document.getElementById("count-unanswered").textContent = unanswered;
+        }
+
+        function confirmFinish() {
+            const unansweredCount = userAnswers.filter(a => a.length === 0).length;
+            const msg = unansweredCount > 0
+                ? `Masih ada ${unansweredCount} soal yang belum dijawab. Apakah Anda yakin ingin mengakhiri ujian?`
+                : "Apakah Anda yakin ingin mengumpulkan semua jawaban dan mengakhiri ujian?";
+            if (confirm(msg)) {
+                finishExam();
+            }
+        }
+
+        // Hitung Skor & Tampilkan Pembahasan
+        function finishExam() {
+            clearInterval(timerInterval);
+            document.getElementById("exam-page").style.display = "none";
+            document.getElementById("result-page").style.display = "block";
+
+            let totalScore = 0;
+            const maxScore = 55; // 25 PG (x1) + 15 PGK (x2)
+            let correctCount = 0;
+
+            const reviewContainer = document.getElementById("review-container");
+            reviewContainer.innerHTML = "";
+
+            questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                const kAns = q.answer;
+                const isExact = uAns.length === kAns.length && uAns.every((v, i) => v === kAns[i]);
+
+                let earned = 0;
+                if (q.type === "PG") {
+                    earned = isExact ? 1 : 0;
+                } else {
+                    // PGK: skor 2 jika tepat semua, skor 1 jika sebagian benar tanpa pilihan salah
+                    if (isExact) {
+                        earned = 2;
+                    } else if (uAns.length > 0 && uAns.every(v => kAns.includes(v))) {
+                        earned = 1;
+                    }
+                }
+
+                totalScore += earned;
+                if (isExact) correctCount++;
+
+                const userText = uAns.length > 0
+                    ? uAns.map(i => q.options[i]).join("; ")
+                    : "<em>Tidak dijawab</em>";
+                const keyText = kAns.map(i => q.options[i]).join("; ");
+
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "review-item " + (isExact ? "correct" : "wrong");
+                itemDiv.innerHTML = `
+                    <span class="review-status ${isExact ? "ok" : "no"}">
+                        ${isExact ? "✓ Benar" : (earned > 0 ? "△ Sebagian Benar" : "✗ Kurang Tepat")} (Skor: ${earned}/${q.type === "PG" ? 1 : 2})
+                    </span>
+                    <p style="font-weight:600; margin-bottom:8px;">${q.no}. ${q.text}</p>
+                    <p style="font-size:0.9rem; margin-bottom:4px;"><strong>Jawaban Kamu:</strong> ${userText}</p>
+                    <p style="font-size:0.9rem; color:#166534;"><strong>Kunci Jawaban:</strong> ${keyText}</p>
+                    <div class="explanation-box"><strong>Pembahasan:</strong> ${q.explanation}</div>
+                `;
+                reviewContainer.appendChild(itemDiv);
+            });
+
+            const finalGrade = Math.round((totalScore / maxScore) * 100);
+            document.getElementById("result-student-identity").textContent =
+                `Nama: ${studentData.name} • Kelas: ${studentData.className} • No. Absen: ${studentData.absen}`;
+            document.getElementById("final-score-val").textContent = finalGrade;
+            document.getElementById("score-detail-text").textContent =
+                `Menjawab tepat ${correctCount} dari ${questions.length} soal (Total Poin: ${totalScore} / ${maxScore})`;
+        }
+    </script>
+</body>
+</html>
